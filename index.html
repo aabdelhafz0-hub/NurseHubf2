@@ -202,6 +202,20 @@ h1{background-size:220% 100%;animation:hs 7s linear infinite}
 .bd.lk{filter:grayscale(1);opacity:.4}
 .bd:not(.lk){background:color-mix(in srgb,var(--t) 12%,transparent);border-color:var(--t);animation:bn .8s cubic-bezier(.34,1.56,.64,1)}
 .d.lk{opacity:.5}.d.lk:before{content:"🔒";position:absolute;top:-6px;inset-inline-start:-4px;font-size:13px}
+
+.tg{display:flex;align-items:center;gap:12px;max-width:728px;margin:16px auto 4px;padding:12px 14px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#229ed9,#1a7fb8 60%,#0e5f93);box-shadow:0 8px 22px rgba(34,158,217,.35);border:1px solid rgba(255,255,255,.25);position:relative;overflow:hidden;transition:transform .2s}
+.tg:hover,.tg:focus-visible{transform:translateY(-2px)}
+.tg::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);animation:tgs 4.5s ease-in-out infinite}
+@keyframes tgs{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.tg svg{flex:none;width:44px;height:44px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.tg .tt{flex:1;min-width:0}
+.tg b{display:block;font:700 16px/1.4 "Readex Pro",Cairo,sans-serif}
+.tg small{display:block;font-size:13px;line-height:1.5;opacity:.95}
+.tg .go{flex:none;background:#fff;color:#0e5f93;font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.tgw{padding:0 16px}
+footer a{color:var(--t);font-weight:700}
+@media (max-width:420px){.tg{flex-wrap:wrap}.tg .go{width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.tg::after{animation:none}.tg{transition:none}}
 </style>
 </head>
 <body>
@@ -223,10 +237,14 @@ h1{background-size:220% 100%;animation:hs 7s linear infinite}
 </div>
 <svg class="ecg" viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1000" d="M0 30H80L90 30L98 8L108 52L116 30H220L230 30L238 8L248 52L256 30H400"/></svg>
 </header>
+<div class="tgw"><a class="tg" href="https://t.me/Nurse_Hub_BSU" target="_blank" rel="noopener noreferrer" aria-label="انضم لقناة نيرس هب على تليجرام">
+<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path fill="#229ed9" d="M11 23.5 37 13l-4.500 22-7.500-5.500-3.800 3.700.5-5.600L33 17.500 15.500 26.500z"/></svg>
+<span class="tt"><b>📢 متفوتش حاجة… القناة فيها اللي هيفرق معاك!</b><small>ملخصات وتنبيهات امتحانات وملازم بتنزل الأول على تليجرام، وكل اللي معانا بيذاكر وهو مطمّن 💙</small></span>
+<span class="go">انضم دلوقتي ›</span></a></div>
 <nav class="tabs" id="tb" aria-label="الأقسام"><button type="button" data-tab="0" class="on">📅 يومي</button><button type="button" data-tab="1">🕌 روحي</button><button type="button" data-tab="2">📊 تقدمي</button></nav>
 <nav class="strip" id="st" aria-label="أيام الخطة"></nav>
 <main class="w" id="v"></main>
-<footer>تقدمك محفوظ على جهازك وعلى حسابك لو الحفظ السحابي شغال، ومعاك كود نسخة احتياطية في تبويب تقدمي. نام كفاية، وتوكل على الله 🤍</footer>
+<footer>تقدمك محفوظ على جهازك وعلى حسابك لو الحفظ السحابي شغال، ومعاك كود نسخة احتياطية في تبويب تقدمي. نام كفاية، وتوكل على الله 🤍<br>📢 <a href="https://t.me/Nurse_Hub_BSU" target="_blank" rel="noopener noreferrer">قناتنا على تليجرام: Nurse_Hub_BSU</a></footer>
 <div id="wz" hidden></div>
 <div id="ts" role="status" aria-live="polite"></div>
 <script>
