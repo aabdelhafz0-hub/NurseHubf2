@@ -201,6 +201,7 @@ h1{background-size:220% 100%;animation:hs 7s linear infinite}
 .bd i{display:block;font-size:30px;font-style:normal}
 .bd.lk{filter:grayscale(1);opacity:.4}
 .bd:not(.lk){background:color-mix(in srgb,var(--t) 12%,transparent);border-color:var(--t);animation:bn .8s cubic-bezier(.34,1.56,.64,1)}
+.d.lk{opacity:.5}.d.lk:before{content:"🔒";position:absolute;top:-6px;inset-inline-start:-4px;font-size:13px}
 </style>
 </head>
 <body>
@@ -325,7 +326,8 @@ function vSt(){
  +`<div class="card"><h3>⏱ تركيزك آخر ٧ أيام</h3><div style="display:flex;gap:4px">${ch.join('')}</div><small>الطول بالنسبة لـ ٣ ساعات</small></div>`
  +`<div class="card"><h3>💭 مزاجي آخر ٧ أيام</h3><div style="display:flex;justify-content:space-around;font-size:26px">${Array.from({length:7},(_,q)=>{const z=cur-6+q,v=(S.md||{})[z];return`<div style="text-align:center">${v?MJ[v-1]:'·'}<br><small>${z<0?'-':A(dt(z).getDate())}</small></div>`}).join('')}</div></div><div class="card"><h3>🏅 شاراتي</h3><div class="bgs">${BG().map(x=>`<div class="bd${x[4]?'':' lk'}" title="${x[3]}"><i>${x[1]}</i>${x[2]}</div>`).join('')}</div></div><div class="card"><h3>💾 نسخة احتياطية</h3><p id="cls">${CM}</p><p>انسخ الكود واحتفظ بيه (ابعته لنفسك على واتساب مثلًا). لو غيّرت الموبايل أو اتمسح المتصفح، الصقه هنا ويرجع كل تقدمك.</p><button class="bt" data-a="bk">📋 انسخ كود تقدمي</button><p><textarea id="bkc" class="in" rows="3" placeholder="الصق الكود هنا للاسترجاع"></textarea></p><button class="bt alt" data-a="rs">♻️ استرجع من الكود</button></div>`;
 }
-function render(){$('#v').innerHTML=[vDay,vSp,vSt][tab]();$('#st').hidden=tab!=0;[...$('#tb').children].forEach((b,i)=>b.classList.toggle('on',i==tab));pbar();hs();strip();np()}
+function OPEN(){for(let j=0;j<=cur;j++)if(!dd(j))return cur;let l=cur;while(l<33&&dd(l))l++;return l}
+function render(){if(sel>OPEN())sel=OPEN();$('#v').innerHTML=[vDay,vSp,vSt][tab]();$('#st').hidden=tab!=0;[...$('#tb').children].forEach((b,i)=>b.classList.toggle('on',i==tab));pbar();hs();strip();np()}
 function pbar(){const t=TL(sel),n=t.filter(x=>S.c[x.k]).length,b=$('#pb'),rg=$('#rg');if(rg){const v=t.length?n/t.length:1;rg.style.setProperty('--p',v*100);$('#rp').textContent=A(Math.round(v*100))+'٪'}if(b){b.style.width=(t.length?n/t.length*100:100)+'%';$('#pt').textContent=A(n)+' من '+A(t.length)+' مهام'}}
 function hs(){
  let a=0,b=0;D.forEach((_,i)=>T(i).forEach((_,j)=>{b++;if(S.c[i+':s'+j])a++}));
@@ -334,7 +336,7 @@ function hs(){
  $('#sk').textContent=A(s);$('#dl').textContent=A(34-cur);
  $('#gr').textContent=(S.nm?'أهلًا يا '+S.nm+'، ':'')+'ذاكر خطوة بخطوة، وصلاتك وأذكارك وورد القرآن معاك.';if(s>(S.bs||0))S.bs=s;chk();
 }
-function strip(){$('#st').innerHTML=D.map((_,i)=>{const d=dt(i);return`<button type="button" class="d${i==sel?' on':''}${E[i]?' ex':''}${dd(i)?' ok':''}${i==cur?' td':''}" data-i="${i}" aria-label="${fd(i)}"><b>${A(d.getDate())}</b><small>${d.getMonth()?'ديسمبر':'يناير'}</small></button>`}).join('')}
+function strip(){const op=OPEN();$('#st').innerHTML=D.map((_,i)=>{const d=dt(i);return`<button type="button" class="d${i==sel?' on':''}${E[i]?' ex':''}${dd(i)&&i<=op?' ok':''}${i==cur?' td':''}${i>op?' lk':''}" data-i="${i}" aria-label="${fd(i)}"><b>${A(d.getDate())}</b><small>${d.getMonth()?'ديسمبر':'يناير'}</small></button>`}).join('')}
 let pk='';
 function np(){const m=cn(),P=PTm(new Date()),L=PNm.map(p=>[p[1],P[p[0]]]);L.push(['الفجر',PTm(new Date(Date.now()+864e5)).fj+1440]);
 const nx=L.find(x=>x[1]>=m),rc=L.filter(x=>x[1]<m&&m-x[1]<=15).pop(),bd=nx[1]-m,e=$('#npr'),pa=$('#pa');
@@ -389,7 +391,7 @@ $('#wz').addEventListener('click',e=>{
 });
 /* الأحداث */
 $('#tb').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.tab;render()}});
-$('#st').addEventListener('click',e=>{const b=e.target.closest('.d');if(b){sel=+b.dataset.i;render()}});
+$('#st').addEventListener('click',e=>{const b=e.target.closest('.d');if(b){const i=+b.dataset.i;if(i>OPEN()){toast('🔒 '+fd(i)+' لسه مقفول. خلّص مهام النهارده الأول، ولو فاتك حاجة اضغط اتأخرت');return}sel=i;render()}});
 $('#v').addEventListener('click',e=>{
  const a=e.target.closest('[data-a]');if(!a)return;const x=a.dataset.a;
  if(x=='hh')hh_(a.dataset.v);else if(x=='md')md_(a.dataset.v);else if(x=='lt2')hh_(2);else if(x=='ics')mk();else if(x=='lnk')cp();else if(x=='xd'){e.preventDefault();S.m[a.dataset.k2]=-1;sv();render();toast('اتحذفت المهمة')}
@@ -429,7 +431,7 @@ $('#th').onclick=()=>{const r=document.documentElement;r.dataset.theme=(r.datase
  (function f(){requestAnimationFrame(f);if(!rm)t+=.016;const ph=(t*1.2)%1,s=1+.1*Math.exp(-((ph-.06)**2)/.0016)+sh*.3,u=Math.min(w,h)*.3;sh*=.92;x.clearRect(0,0,w,h);x.fillStyle='#ff7a7a';
  for(const p of P){p.vx+=(w/2+p.a*u*s-p.x)*.06;p.vy+=(h/2+(p.b+.1)*u*s-p.y)*.06;p.vx*=.85;p.vy*=.85;p.x+=p.vx;p.y+=p.vy;x.fillRect(p.x,p.y,2,2)}})();
 })();
-cd();setInterval(()=>{cd();np()},30000);
+cd();setInterval(()=>{cd();np();const c=cl(Math.floor((Date.now()-dt(0))/864e5),0,33);if(c!=cur){const was=sel==cur;cur=c;if(was)sel=c;render();toast('يوم جديد 🌅')}},30000);
 (async()=>{try{if(!window.claude)throw 0;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)throw 0;const id=await u.id();if(!id)throw 0;const r=db.doc('data/users/'+id+'/state'),sn=await r.get();let rt=0;
 if(sn.exists){const o=JSON.parse(sn.data().s||'{}');rt=o.ts||0;if(rt>(S.ts||0)){S={...S,...o};try{localStorage.setItem('nh2',JSON.stringify(S))}catch(e){}render()}}else if(sn.metadata&&sn.metadata.fromCache)throw 0;
 cr=r;cs('☁️ الحفظ السحابي شغال، تقدمك بيتحفظ على حسابك');if((S.ts||0)>rt)sv()}catch(e){cs('☁️ الحفظ السحابي مش متاح دلوقتي (محتاج تسجيل دخول). استخدم كود النسخة الاحتياطية.')}})();
